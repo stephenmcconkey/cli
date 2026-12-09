@@ -1982,6 +1982,38 @@ commands:
         Harness-Account: auth.account
       file_body: required
 
+  - command: execute evaluation:sync
+    verb: execute
+    noun: evaluation
+    noun_variant: sync
+    no_id: true
+    has_args: true
+    no_auth: true
+    sensitive_http: true
+    short: Register agent definitions from a remote Git source
+    long: |
+      Register definitions only, not monitor enrollment. Supply a Git connector,
+      repository, branch, and repository-relative agent configuration path.
+      Automatic monitor enrollment is not supported by this command.
+    handler_type: workflow
+    workflow_id: register_agent
+    flags:
+      - name: connector-ref
+        description: Git connector reference
+      - name: repo
+        description: Remote repository identifier
+      - name: branch
+        description: Remote branch name
+      - name: file
+        description: Repository-relative agent configuration path (not a local file upload)
+      - name: register-monitors
+        description: Automatic monitor enrollment is not supported
+        is_bool: true
+      - name: preview-request
+        description: Preview the sensitive request without sending it
+        is_bool: true
+        hidden: true
+
   # ── eval_prompt ──────────────────────────────────────────────────────────────
 
   - command: list eval_prompt
